@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configura tu Servidor - Ocean Design</title>
+    <style>
+        :root {
+            --azul-claro: #00b4d8;
+            --azul-profundo: #0077b6;
+            --celeste: #caf0f8;
+            --blanco-puro: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #0077b6 0%, #00b4d8 100%);
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* --- Fondo de Burbujas Dinámicas --- */
+        .ocean {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(circle at center, #00b4d8 0%, #0077b6 100%);
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: rise 8s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Sombras de peces moviéndose */
+        .fish {
+            position: absolute;
+            width: 120px;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            filter: blur(10px);
+            animation: swim 15s infinite linear;
+        }
+
+        @keyframes swim {
+            from { left: -150px; }
+            to { left: 100vw; }
+        }
+
+        /* --- Contenido Principal --- */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 500px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.2); }
+
+        /* --- Botón 3D Blanco --- */
+        .btn-3d {
+            background: var(--blanco-puro);
+            color: var(--azul-profundo);
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #bdccd4, 0 15px 20px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #bdccd4, 0 8px 10px rgba(0,0,0,0.2);
+        }
+
+        /* --- Formulario --- */
+        .form-group { text-align: left; margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.9rem; color: var(--celeste); }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background: white;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .hidden { display: none; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="ocean" id="ocean"></div>
+
+    <div class="main-container" id="view-home">
+        <div>
+            <h1>Deep Ocean Servers</h1>
+            <p style="margin-bottom: 30px;">Crea tu propio ecosistema digital</p>
+            <button class="btn-3d" onclick="toggleView()">Comenzar con tu petición</button>
+        </div>
+    </div>
+
+    <div class="main-container hidden" id="view-form">
+        <div class="card">
+            <h2 style="margin-top: 0;">Tu Configuración</h2>
+            <form id="server-form">
+                <div class="form-group">
+                    <label>¿Qué juego prefieres?</label>
+                    <select id="game">
+                        <option value="Minecraft">Minecraft ⛏️</option>
+                        <option value="Stardew Valley">Stardew Valley 🌾</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre del servidor</label>
+                    <input type="text" id="name" placeholder="Ej: Mi Aldea Marina" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Privacidad</label>
+                    <select id="privacy">
+                        <option value="Privado">Servidor Privado</option>
+                        <option value="Publico">Servidor Público</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Temática del servidor</label>
+                    <textarea id="theme" rows="2" placeholder="¿De qué trata tu server?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Link de plano o portada (Opcional)</label>
+                    <input type="url" id="cover" placeholder="https://linkdeimagen.com">
+                </div>
+
+                <button type="submit" class="btn-3d" style="width: 100%; font-size: 1rem;">Enviar por Email</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Generador de burbujas animadas
+        const ocean = document.getElementById('ocean');
+        function createBubble() {
+            const bubble = document.createElement('div');
+            const size = Math.random() * 40 + 10 + 'px';
+            bubble.className = 'bubble';
+            bubble.style.width = size;
+            bubble.style.height = size;
+            bubble.style.left = Math.random() * 100 + 'vw';
+            bubble.style.animationDuration = Math.random() * 4 + 4 + 's';
+            ocean.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 8000);
+        }
+        setInterval(createBubble, 400);
+
+        // Generador de peces (sombras)
+        setInterval(() => {
+            const fish = document.createElement('div');
+            fish.className = 'fish';
+            fish.style.top = Math.random() * 90 + 'vh';
+            ocean.appendChild(fish);
+            setTimeout(() => fish.remove(), 15000);
+        }, 5000);
+
+        function toggleView() {
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-form').classList.remove('hidden');
+        }
+
+        // Manejo del formulario con MAILTO
+        document.getElementById('server-form').onsubmit = function(e) {
+            e.preventDefault();
+            
+            const game = document.getElementById('game').value;
+            const name = document.getElementById('name').value;
+            const privacy = document.getElementById('privacy').value;
+            const theme = document.getElementById('theme').value;
+            const cover = document.getElementById('cover').value;
+
+            const emailDestino = "ectrcosassierra@gmail.com";
+            const asunto = encodeURIComponent(`Nueva Petición de Server: ${name}`);
+            
+            // Cuerpo del mensaje bien ordenado
+            const cuerpo = encodeURIComponent(
+                "NUEVA SOLICITUD DE SERVIDOR\n" +
+                "----------------------------------\n\n" +
+                "🎮 Juego: " + game + "\n" +
+                "🏷️ Nombre: " + name + "\n" +
+                "🔒 Tipo: " + privacy + "\n" +
+                "📝 Temática: " + theme + "\n" +
+                "🖼️ Ejemplo/Portada: " + (cover ? cover : "No adjuntado") + "\n\n" +
+                "----------------------------------"
+            );
+
+            // Redirección a Mailto
+            window.location.href = `mailto:${emailDestino}?subject=${asunto}&body=${cuerpo}`;
+        };
+    </script>
+</body>
+</html>
